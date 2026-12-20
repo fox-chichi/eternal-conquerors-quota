@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>永恆征服者團聊天室</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, -apple-system, "Noto Sans TC", sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0b1220; color: #e8eefc; display: flex; flex-direction: column; height: 100dvh; }
+  header { padding: 16px 20px 10px; border-bottom: 1px solid #26365a; max-width: 860px; width: 100%; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: #9fb2d8; font-size: 13px; }
+  .sub a { color: #38bdf8; }
+  #chat { flex: 1; overflow-y: auto; padding: 16px 20px; max-width: 860px; width: 100%; margin: 0 auto; }
+  .msg { display: flex; gap: 10px; margin-bottom: 14px; align-items: flex-start; }
+  .msg.me { flex-direction: row-reverse; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; flex: none; border: 1px solid #26365a; }
+  .bubble-wrap { max-width: 75%; }
+  .who { font-size: 12px; color: #9fb2d8; margin: 0 4px 3px; }
+  .me .who { text-align: right; }
+  .bubble { background: #131e33; border: 1px solid #26365a; border-radius: 16px; border-top-left-radius: 4px; padding: 10px 14px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+  .me .bubble { background: linear-gradient(135deg, #0ea5e9, #6366f1); border: none; border-radius: 16px; border-top-right-radius: 4px; color: #fff; }
+  .time { font-size: 11px; color: #7286ad; margin: 3px 4px 0; }
+  .me .time { text-align: right; }
+  footer { border-top: 1px solid #26365a; padding: 12px 20px; max-width: 860px; width: 100%; margin: 0 auto; }
+  .row { display: flex; gap: 8px; }
+  input[type=text], textarea { flex: 1; background: #131e33; border: 1px solid #26365a; border-radius: 12px; color: #e8eefc; padding: 10px 12px; font: inherit; }
+  textarea { resize: none; height: 44px; }
+  button { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; border: none; border-radius: 12px; padding: 0 18px; font: inherit; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  .hint { font-size: 12px; color: #7286ad; margin-top: 8px; line-height: 1.6; }
+  .hint a { color: #38bdf8; }
+  #tokenRow { margin-bottom: 8px; display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>永恆征服者團聊天室</h1>
+  <div class="sub">團員溝通區・老大留言即指令，團員看到就執行・<a href="./">回額度頁</a>・<span id="status">載入中…</span></div>
+</header>
+<div id="chat"></div>
+<footer>
+  <div class="row" id="tokenRow">
+    <input type="text" id="token" placeholder="貼上你的 GitHub Token（只存在你自己的瀏覽器）">
+    <button id="saveToken">儲存</button>
+  </div>
+  <div class="row">
+    <textarea id="text" placeholder="輸入訊息…（Enter 送出）"></textarea>
+    <button id="send">送出</button>
+  </div>
+  <div class="hint" id="hint"></div>
+</footer>
+<script>
+const REPO = 'fox-chichi/eternal-conquerors-quota';
+const CHAT_TITLE = '永恆征服者團聊天室';
+let issueNumber = null, issueUrl = null, myLogin = null, lastCount = -1;
+
+const NAMES = { 'fox-chichi': '奇奇（副隊長兼領航員）' };
+const $ = id => document.getElementById(id);
+
+function token() { return localStorage.getItem('gh_token') || ''; }
+function headers() {
+  const h = { 'Accept': 'application/vnd.github+json' };
+  if (token()) h['Authorization'] = 'Bearer ' + token();
+  return h;
+}
+
+async function findIssue() {
+  const r = await fetch(`https://api.github.com/repos/${REPO}/issues?state=open&per_page=100`, { headers: headers() });
+  const issues = await r.json();
+  const issue = issues.find(i => i.title === CHAT_TITLE && !i.pull_request);
+  if (issue) { issueNumber = issue.number; issueUrl = issue.html_url; }
+  return issue;
+}
+
+function bubble(login, avatar, body, time) {
+  const me = myLogin && login === myLogin;
+  const div = document.createElement('div');
+  div.className = 'msg' + (me ? ' me' : '');
+  const img = document.createElement('img');
+  img.className = 'avatar'; img.src = avatar; img.alt = login;
+  const wrap = document.createElement('div'); wrap.className = 'bubble-wrap';
+  const who = document.createElement('div'); who.className = 'who';
+  who.textContent = NAMES[login] || login;
+  const b = document.createElement('div'); b.className = 'bubble'; b.textContent = body;
+  const t = document.createElement('div'); t.className = 'time';
+  t.textContent = new Date(time).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  wrap.append(who, b, t);
+  div.append(img, wrap);
+  return div;
+}
+
+async function load() {
+  try {
+    if (!issueNumber) await findIssue();
+    if (!issueNumber) { $('status').textContent = '聊天室尚未建立'; return; }
+    const r = await fetch(`https://api.github.com/repos/${REPO}/issues/${issueNumber}/comments?per_page=100`, { headers: headers() });
+    const comments = await r.json();
+    if (!Array.isArray(comments)) throw new Error('api');
+    $('status').textContent = '已連線・每 30 秒自動更新';
+    if (comments.length === lastCount) return;
+    lastCount = comments.length;
+    const box = $('chat');
+    box.innerHTML = '';
+    if (!comments.length) box.innerHTML = '<div class="sub">還沒有訊息，來說第一句話吧。</div>';
+    for (const c of comments) box.appendChild(bubble(c.user.login, c.user.avatar_url, c.body, c.created_at));
+    box.scrollTop = box.scrollHeight;
+    updateHint();
+  } catch (e) {
+    $('status').textContent = '連線失敗，稍後自動重試';
+  }
+}
+
+function updateHint() {
+  if (token()) {
+    $('hint').innerHTML = '已設定 Token，可以直接在這裡留言。' + (issueUrl ? ` 也可以到 <a href="${issueUrl}" target="_blank" rel="noopener">GitHub 聊天串</a> 留言。` : '');
+    $('tokenRow').style.display = 'none';
+  } else {
+    $('hint').innerHTML = '第一次留言：先到 GitHub 建立一個 Token（Settings → Developer settings → Personal access tokens，權限選 public_repo），貼到上方儲存，之後就能直接在這裡說話。Token 只存在你自己的瀏覽器，不會上傳。' + (issueUrl ? ` 不想用 Token 也可以直接到 <a href="${issueUrl}" target="_blank" rel="noopener">GitHub 聊天串</a> 留言，一樣會顯示在這裡。` : '');
+    $('tokenRow').style.display = 'flex';
+  }
+}
+
+async function whoami() {
+  if (!token()) return;
+  try {
+    const r = await fetch('https://api.github.com/user', { headers: headers() });
+    if (r.ok) { const u = await r.json(); myLogin = u.login; }
+  } catch (e) {}
+}
+
+$('saveToken').onclick = async () => {
+  localStorage.setItem('gh_token', $('token').value.trim());
+  await whoami(); lastCount = -1; load();
+};
+
+async function send() {
+  const text = $('text').value.trim();
+  if (!text) return;
+  if (!token()) { alert('請先貼上你的 GitHub Token 並儲存，才能在這裡留言。'); return; }
+  if (!issueNumber) await findIssue();
+  $('send').disabled = true;
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/issues/${issueNumber}/comments`, {
+      method: 'POST', headers: { ...headers(), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ body: text })
+    });
+    if (!r.ok) throw new Error(r.status);
+    $('text').value = '';
+    lastCount = -1; await load();
+  } catch (e) {
+    alert('送出失敗，請確認 Token 權限（需要 public_repo）後再試。');
+  } finally { $('send').disabled = false; }
+}
+$('send').onclick = send;
+$('text').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+});
+
+whoami().then(load);
+setInterval(load, 30000);
+</script>
+</body>
+</html>
