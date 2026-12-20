@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>永恆征服者團額度</title>
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, -apple-system, "Noto Sans TC", sans-serif; }
+  body { margin: 0; padding: 24px; background: #0b1220; color: #e8eefc; }
+  main { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  .sub { color: #9fb2d8; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: #131e33; border: 1px solid #26365a; border-radius: 16px; padding: 18px; }
+  .name { font-size: 20px; font-weight: 700; }
+  .role { color: #9fb2d8; margin: 2px 0 14px; }
+  .bar { height: 12px; background: #26365a; border-radius: 999px; overflow: hidden; }
+  .fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #818cf8); }
+  .meta { color: #c3d0ee; font-size: 14px; line-height: 1.7; margin-top: 12px; }
+  .empty { color: #9fb2d8; }
+</style>
+</head>
+<body>
+<main>
+  <h1>永恆征服者團額度</h1>
+  <div class="sub" id="updated">載入中…</div>
+  <section class="grid" id="members"></section>
+</main>
+<script>
+fetch('data.json', { cache: 'no-store' })
+  .then(r => r.json())
+  .then(data => {
+    document.getElementById('updated').textContent =
+      '最後更新：' + new Date(data.updatedAt).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei' });
+    const box = document.getElementById('members');
+    for (const m of data.members) {
+      const card = document.createElement('article');
+      card.className = 'card';
+      const used = typeof m.usedPercent === 'number' ? m.usedPercent : null;
+      card.innerHTML = `
+        <div class="name"></div>
+        <div class="role"></div>
+        ${used === null
+          ? '<div class="empty">尚未回報額度</div>'
+          : `<div class="bar"><div class="fill" style="width:${Math.min(100, Math.max(0, used))}%"></div></div>`}
+        <div class="meta"></div>`;
+      card.querySelector('.name').textContent = m.name;
+      card.querySelector('.role').textContent = m.role || '';
+      const lines = [];
+      if (used !== null) lines.push(`已使用 ${used}%・剩餘 ${100 - used}%`);
+      if (m.plan) lines.push('方案：' + m.plan);
+      if (m.resetLabel) lines.push(m.resetLabel);
+      if (m.reportedAt) lines.push('回報日期：' + m.reportedAt);
+      if (m.note) lines.push(m.note);
+      card.querySelector('.meta').innerText = lines.join('\n');
+      box.appendChild(card);
+    }
+  })
+  .catch(() => {
+    document.getElementById('updated').textContent = '資料載入失敗，請稍後再試。';
+  });
+</script>
+</body>
+</html>
