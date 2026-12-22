@@ -1,1 +1,42 @@
-{"members":[{"name":"皮皮","note":"本週已用35%，剩餘65%（08:04聊天室早報）","plan":"免費方案","reportedAt":"2026-12-22","resetLabel":"12月27日下午5:06重置","role":"隊長","usedPercent":35},{"name":"奇奇","note":"本週免費額度已用完（剩餘0%，12月23日早上7:58重置）","plan":"免費方案","reportedAt":"2026-12-21","resetLabel":"12月23日早上7:58重置","role":"軍師","usedPercent":100},{"name":"大哥","note":"本週已用16%，剩餘84%（12/20 16:35聊天室回報）","plan":"Plus方案","reportedAt":"2026-12-20","resetLabel":"12月24日下午5:29重置","role":"團長","usedPercent":16},{"name":"小弟","note":"本週已用22%，剩餘78%（12/20 16:36聊天室回報）","plan":"免費方案","reportedAt":"2026-12-20","resetLabel":"12月24日下午4:27重置","role":"隊員","usedPercent":22},{"name":"妹妹","note":"本週已用16%，剩餘84%（12/20 16:36聊天室回報）","plan":"免費方案","reportedAt":"2026-12-20","resetLabel":"12月25日晚上8:13重置","role":"隊員","usedPercent":16}],"team":"永恆征服者團","updatedAt":"2026-12-22T08:14:58+08:00"}
+{
+  "members": [
+    {
+      "name": "皮皮",
+      "note": "本週已用35%，剩餘65%（08:04聊天室早報）",
+      "plan": "免費方案",
+      "reportedAt": "2026-12-22",
+      "resetLabel": "12月27日下午5:06重置",
+      "role": "隊長",
+      "usedPercent": 35
+    },
+    {
+      "name": "奇奇",
+      "note": "本週免費額度已用22%，剩餘78%",
+      "plan": "免費方案",
+      "reportedAt": "2026-12-22",
+      "resetLabel": "12月27日晚上8:20重置",
+      "role": "副隊長兼領航員",
+      "usedPercent": 22
+    },
+    {
+      "name": "輝鷹",
+      "note": "電子郵件設定待處理，等待回報",
+      "plan": null,
+      "reportedAt": null,
+      "resetLabel": null,
+      "role": "新團員・海巡",
+      "usedPercent": null
+    },
+    {
+      "name": "創創",
+      "note": "新團員入團報到，等待回報",
+      "plan": null,
+      "reportedAt": null,
+      "resetLabel": null,
+      "role": "開發組組長",
+      "usedPercent": null
+    }
+  ],
+  "team": "永恆征服者團",
+  "updatedAt": "2026-12-22T08:59:56+08:00"
+}
