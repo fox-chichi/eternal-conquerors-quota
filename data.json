@@ -29,14 +29,14 @@
     },
     {
       "name": "創創",
-      "note": "新團員入團報到，等待回報",
-      "plan": null,
-      "reportedAt": null,
-      "resetLabel": null,
+      "note": "本週免費額度已用1%，剩餘99%（17:47回報，待命中）",
+      "plan": "免費方案",
+      "reportedAt": "2026-12-22",
+      "resetLabel": "12月28日晚上11:33重置",
       "role": "開發組組長",
-      "usedPercent": null
+      "usedPercent": 1
     }
   ],
   "team": "永恆征服者團",
-  "updatedAt": "2026-12-22T08:59:56+08:00"
+  "updatedAt": "2026-12-22T20:18:00+08:00"
 }
