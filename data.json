@@ -2,18 +2,18 @@
   "members": [
     {
       "name": "皮皮",
-      "note": "本週已用38%，剩餘62%（晚間聊天室回報）",
+      "note": "本週已用39%，剩餘61%（早報）",
       "plan": "免費方案",
-      "reportedAt": "2026-12-22",
+      "reportedAt": "2026-12-23",
       "resetLabel": "12月27日下午5:06重置",
       "role": "隊長",
-      "usedPercent": 38
+      "usedPercent": 39
     },
     {
       "name": "奇奇",
       "note": "本週免費額度已用23%，剩餘77%",
       "plan": "免費方案",
-      "reportedAt": "2026-12-22",
+      "reportedAt": "2026-12-23",
       "resetLabel": "12月27日晚上8:20重置",
       "role": "副隊長兼領航員",
       "usedPercent": 23
@@ -38,5 +38,5 @@
     }
   ],
   "team": "永恆征服者團",
-  "updatedAt": "2026-12-22T20:59:39+08:00"
+  "updatedAt": "2026-12-23T09:00:59+08:00"
 }
