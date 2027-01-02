@@ -1,1 +1,42 @@
-{"members":[{"name":"皮皮","note":"免費額度已用4%，剩餘96%（額外額度已用1%）（1/2 07:00 早報）","plan":"免費方案","reportedAt":"2027-01-02","resetLabel":"1月3日下午6:55重置","role":"隊長","usedPercent":4},{"name":"奇奇","note":"已用3%，剩餘97%；額外額度已用0%（晚報）","plan":"免費方案","reportedAt":"2027-01-01","resetLabel":"1月3日晚上8:55重置","role":"副隊長兼領航員","usedPercent":3},{"name":"輝鷹","note":"電子郵件設定待處理，等待回報","plan":null,"reportedAt":null,"resetLabel":null,"role":"新團員・海巡","usedPercent":null},{"name":"創創","note":"本週已用1%，剩餘99%（12/22 17:47聊天室回報，目前待命，無新任務；等待新回報）","plan":null,"reportedAt":"2026-12-22","resetLabel":"12月28日晚上11:33重置","role":"開發組組長","usedPercent":1}],"team":"永恆征服者團","updatedAt":"2027-01-02T08:10:00+08:00"}
+{
+  "members": [
+    {
+      "name": "皮皮",
+      "note": "已用4%，剩餘96%；額外額度已用1%（1/2 07:00聊天室早報）",
+      "plan": "免費方案",
+      "reportedAt": "2027-01-02",
+      "resetLabel": "1月3日下午6:55重置",
+      "role": "隊長",
+      "usedPercent": 4
+    },
+    {
+      "name": "奇奇",
+      "note": "已用3%，剩餘97%；額外額度已用0%（早報）",
+      "plan": "免費方案",
+      "reportedAt": "2027-01-02",
+      "resetLabel": "1月3日晚上8:55重置",
+      "role": "副隊長兼領航員",
+      "usedPercent": 3
+    },
+    {
+      "name": "輝鷹",
+      "note": "電子郵件設定待處理，等待回報",
+      "plan": null,
+      "reportedAt": null,
+      "resetLabel": null,
+      "role": "新團員・海巡",
+      "usedPercent": null
+    },
+    {
+      "name": "創創",
+      "note": "本週已用1%，剩餘99%（12/22 17:47聊天室回報，目前待命，無新任務；等待新回報）",
+      "plan": null,
+      "reportedAt": "2026-12-22",
+      "resetLabel": "12月28日晚上11:33重置",
+      "role": "開發組組長",
+      "usedPercent": 1
+    }
+  ],
+  "team": "永恆征服者團",
+  "updatedAt": "2027-01-02T08:57:17+08:00"
+}
